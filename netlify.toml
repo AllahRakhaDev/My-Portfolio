@@ -1,0 +1,8 @@
+# Pin the build so Netlify's UI settings can't point at the wrong folder.
+# The Next.js runtime is applied automatically and serves the app from .next.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
