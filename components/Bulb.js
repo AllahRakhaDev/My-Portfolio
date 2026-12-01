@@ -9,7 +9,7 @@ const Bulb = () => {
         src={"/bulb.png"}
         width={260}
         height={200}
-        alt="bulbImage"
+        alt=""
         className="h-full w-full"
       />
     </div>

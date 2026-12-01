@@ -1,14 +1,16 @@
 // COMPONENTS
 import ProjectGrid from "../../components/ProjectGrid";
 import Circles from "../../components/Circles";
+import Bulb from "../../components/Bulb";
 // MOTION
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
 
 const Work = () => {
   return (
-    <div className="bg-primary/30 xl:h-full">
+    <div className="bg-primary/30 xl:h-full relative overflow-hidden">
       <Circles />
+      <Bulb />
       <div className="page-section">
         <div className="container mx-auto flex flex-col xl:flex-row gap-8 xl:gap-x-12 xl:h-full xl:max-h-[calc(100vh-200px)]">
           {/* TEXT */}

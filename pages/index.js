@@ -7,6 +7,7 @@ import Link from "next/link";
 // COMPONENTS
 import ProjectsBtn from "../components/ProjectsBtn";
 import ParticlesContainer from "../components/ParticlesContainer";
+import Bulb from "../components/Bulb";
 import { profile } from "../data/site";
 // ICONS
 import { HiArrowRight } from "react-icons/hi2";
@@ -144,6 +145,9 @@ const Home = () => {
           </div>
         </div>
       </div>
+
+      {/* BULB (bottom-left, same as the Services page) */}
+      <Bulb />
     </div>
   );
 };

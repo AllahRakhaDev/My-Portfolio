@@ -1,5 +1,6 @@
 // COMPONENTS
 import Circles from "../../components/Circles";
+import Bulb from "../../components/Bulb";
 // MOTION
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
@@ -69,12 +70,13 @@ const Contact = () => {
   ];
 
   return (
-    <div className="bg-primary/30 xl:h-full">
+    <div className="bg-primary/30 xl:h-full relative overflow-hidden">
       <Toaster
         position="top-center"
         toastOptions={{ style: { background: "#1f2036", color: "#fff" } }}
       />
       <Circles />
+      <Bulb />
       <div className="page-section">
         <div className="container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-x-16 items-center justify-center">
           {/* TEXT */}

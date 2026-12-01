@@ -37,6 +37,7 @@ import { useState } from "react";
 import CountUp from "react-countup";
 // COMPONENTS
 import Circles from "../../components/Circles";
+import Bulb from "../../components/Bulb";
 // MOTION
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
@@ -117,8 +118,9 @@ const stats = [
 const About = () => {
   const [tab, setTab] = useState("skills");
   return (
-    <div className="bg-primary/30 xl:h-full">
+    <div className="bg-primary/30 xl:h-full relative overflow-hidden">
       <Circles />
+      <Bulb />
       <div className="page-section">
         <div className="container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-x-12 items-center">
           {/* TEXT */}
