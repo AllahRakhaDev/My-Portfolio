@@ -1,280 +1,240 @@
-// icons
+// ICONS
 import {
-  FaHtml5,
-  FaCss3,
-  FaJs,
-  FaReact,
-  FaNodeJs,
-  FaExpress,
-  FaPhp,
-  FaPython,
-  FaBootstrap,
-  FaGithub,
-  FaGit,
-  FaJava
-} from "react-icons/fa";
-
-import {
-  SiNextdotjs,
-  SiExpress,
+  SiTypescript,
+  SiJavascript,
+  SiPython,
+  SiCplusplus,
   SiPhp,
-  SiMysql,
-  SiMongodb,
+  SiReact,
+  SiNextdotjs,
+  SiRedux,
   SiTailwindcss,
   SiMui,
-  SiFlutter
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiFastapi,
+  SiMongodb,
+  SiMysql,
+  SiPostgresql,
+  SiPrisma,
+  SiRedis,
+  SiDocker,
+  SiAmazonaws,
+  SiGit,
+  SiVercel,
+  SiSupabase,
+  SiCloudflare,
+  SiSocketdotio,
+  SiStripe,
 } from "react-icons/si";
-
-
-
-import { TbBrandCpp } from "react-icons/tb";
-
+import { HiAcademicCap } from "react-icons/hi2";
 // REACT
 import { useState } from "react";
-// COUNTER
 import CountUp from "react-countup";
-// IMPORTING COMPONENT
+// COMPONENTS
 import Circles from "../../components/Circles";
-import Avatar from "../../components/Avatar";
-
-// IMPORTING MOTION
+// MOTION
 import { motion } from "framer-motion";
-// IMPORTING VARIANTS
 import { fadeIn } from "../../variants";
-//  data
-const aboutData = [
+import { education } from "../../data/site";
+
+const skillGroups = [
   {
-    title: "skills",
-    info: [
-      {
-        // title: "Web Development",
-        title: "",
-        icons: [
-          < FaHtml5 key="html5" />,
-          <FaCss3 key="css3" />,
-          <FaJs key="js" />,
-          <FaReact key="react" />,
-          <FaNodeJs key="nodejs" />,
-          <SiNextdotjs key="nextjs" />,
-          <SiExpress key="express" />,
-          <SiMysql key="mysql" />,
-          <SiMongodb key="mongodb" />,
-        ],
-      },
-      {
-        // title: "Libraries & Frameworks",
-        title: "",
-        icons: [
-          <FaBootstrap key="bootstrap" />,
-          <SiTailwindcss key="tailwindcss" />,
-          <SiMui key="mui" />,
-          <FaGit key="git"/>,
-          <FaGithub key="github" />,
-        ],
-      },
-      {
-        // title: "Other Languages",
-        title: "",
-        icons: [
-          <SiPhp key="php" />,
-          <FaPython key="python" />,
-          <TbBrandCpp key="cpp" />,
-          <FaJava key="java"/>,
-          <SiFlutter key="flutter"/>
-        ],
-      },
+    title: "Languages",
+    items: [
+      ["TypeScript", <SiTypescript key="ts" />],
+      ["JavaScript", <SiJavascript key="js" />],
+      ["Python", <SiPython key="py" />],
+      ["C/C++", <SiCplusplus key="cpp" />],
+      ["PHP", <SiPhp key="php" />],
     ],
   },
   {
-    title: "experience",
-    info: [
-      {
-        title: "Intern @ Info Aidtech",
-        stage: "Aug 2023 – Sept 2023",
-      },
-      {
-        title: "Intern @ Oasis Infobyte",
-        stage: "Oct 2023 – Nov 2023",
-      },
-      {
-        title: "Deputy Director Web & IT @ NUST Robotics Club",
-        stage: "2023 – 2024",
-      },
+    title: "Frontend",
+    items: [
+      ["React", <SiReact key="react" />],
+      ["Next.js", <SiNextdotjs key="next" />],
+      ["Redux / Zustand", <SiRedux key="redux" />],
+      ["Tailwind CSS", <SiTailwindcss key="tw" />],
+      ["Material UI", <SiMui key="mui" />],
     ],
   },
-  // {
-  //   title: "awards",
-  //   info: [
-  //     {
-  //       title: "Intern @ Info Aidtech",
-  //       stage: "Aug 2023 – Sept 2023",
-  //     },
-  //     {
-  //       title: "Intern @ Oasis Infobyte",
-  //       stage: "Oct 2023 – Nov 2023",
-  //     },
-  //   ],
-  // },
   {
-    title: "credentials",
-    info: [
-      {
-        title: "BS Computer Science @ NUST",
-        stage: "2021 – 2025",
-      },
-      {
-        title: "Pre-Engineering @ PGC, Hasilpur",
-        stage: "2019 – 2021",
-      },
+    title: "Backend",
+    items: [
+      ["Node.js", <SiNodedotjs key="node" />],
+      ["Express", <SiExpress key="express" />],
+      ["NestJS", <SiNestjs key="nest" />],
+      ["FastAPI", <SiFastapi key="fastapi" />],
+      ["Socket.IO", <SiSocketdotio key="socket" />],
+      ["Stripe / Plaid", <SiStripe key="stripe" />],
+    ],
+  },
+  {
+    title: "Databases",
+    items: [
+      ["MongoDB", <SiMongodb key="mongo" />],
+      ["PostgreSQL", <SiPostgresql key="pg" />],
+      ["MySQL", <SiMysql key="mysql" />],
+      ["Prisma", <SiPrisma key="prisma" />],
+      ["Redis", <SiRedis key="redis" />],
+    ],
+  },
+  {
+    title: "Cloud & Tools",
+    items: [
+      ["AWS", <SiAmazonaws key="aws" />],
+      ["Docker", <SiDocker key="docker" />],
+      ["Git", <SiGit key="git" />],
+      ["Vercel", <SiVercel key="vercel" />],
+      ["Supabase", <SiSupabase key="supabase" />],
+      ["Cloudflare", <SiCloudflare key="cf" />],
     ],
   },
 ];
 
-// ABOUT FUNCTION
+const tabs = ["skills", "education"];
+
+const stats = [
+  { end: 2, suffix: "+", label: "Years of experience" },
+  { end: 3, suffix: "", label: "Companies" },
+  { end: 20, suffix: "+", label: "Finished projects" },
+];
+
 const About = () => {
-  const [index, setIndex] = useState(0);
+  const [tab, setTab] = useState("skills");
   return (
-    <div className="h-full bg-primary/30 py-28 sm:py-32 text-center xl:text-left">
+    <div className="bg-primary/30 xl:h-full">
       <Circles />
-      {/* AVATAR */}
-      <motion.div
-        variants={fadeIn("right", 0.5)}
-        initial="hidden"
-        animate="show"
-        exit="hidden"
-        transition={{ duration: 1, ease: "easeInOut" }}
-        className="hidden xl:flex max-h-[766px] max-w-[320px] absolute bottom-0 -left-[100px]"
-      >
-        <Avatar />
-      </motion.div>
-      <div className="container mx-auto h-full flex flex-col items-center xl:flex-row gap-x-6 ">
-        {/* TEXT */}
-        <div className="flex-1 flex flex-col justify-center lg:ml-8">
-          <motion.h2
-            variants={fadeIn("right", 0.6)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="h2 max-w-[500px] text-2xl sm:text-3xl md:text-4xl mb-2 xl:mb-8 mx-auto xl:mx-0 font-semibold"
-          >
-            Captivating <span className="text-accent">stories</span> birth
-            magnificent designs.
-          </motion.h2>
-          <motion.p
-            variants={fadeIn("right", 0.6)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="max-w-[450px] xl:max-w-[400px] text-sm sm:text-lg mx-auto xl:mx-0 mb-2 xl:mb-12 px-6 xl:px-0"
-          >
-            2 years ago, I began{" "}
-            <sapn className="text-accent font-semibold">freelancing</sapn> as a
-            developer. Since then I have done remote work for different clients,
-            and collaborated on{" "}
-            <sapn className="text-accent font-semibold">digital products</sapn>{" "}
-            for consumer use.
-          </motion.p>
-          {/* COUNTERS */}
-          <motion.div
-            variants={fadeIn("right", 0.6)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="flex flex-row flex-1 xl:gap-x-6 xl:max-w-[30vw] my-1 md:my-3 xl:my-0"
-          >
-            {/* EXPERIENCES */}
-            <div
-              className="relative flex-1 after:h-full after:w-[1px] after:bg-white/10 after:absolute
-              after:right-0 after:bottom-0"
+      <div className="page-section">
+        <div className="container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-x-12 items-center">
+          {/* TEXT */}
+          <div className="flex-1 flex flex-col text-center xl:text-left">
+            <motion.h2
+              variants={fadeIn("right", 0.3)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="h2 mb-4 xl:mb-6"
             >
-              <div className="text-lg md:text-2xl xl:text-4xl text-accent font-extralight mb-1 md:mb-2">
-                <CountUp start={0} end={2} delay={2} duration={5} />+
-              </div>
-              <div className="text-xs mx-auto lg:mx-0 max-w-[100px] uppercase tracking-[1px] leading-[1.2] md:leading-[1.4]">
-                Years of experience
-              </div>
-            </div>
-            {/* CLIENTS */}
-            <div
-              className="relative flex-1 after:h-full after:w-[1px] after:bg-white/10 after:absolute
-              after:right-0 after:bottom-0"
+              Building products that <span className="text-accent">matter</span>.
+            </motion.h2>
+            <motion.p
+              variants={fadeIn("right", 0.4)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="max-w-[560px] mx-auto xl:mx-0 text-[15px] sm:text-base mb-8 xl:mb-10"
             >
-              <div className="text-lg md:text-2xl xl:text-4xl text-accent font-extralight mb-1 md:mb-2">
-                <CountUp start={0} end={10} delay={2} duration={5} />+
-              </div>
-              <div className="text-xs mx-auto lg:mx-0 max-w-[100px] uppercase tracking-[1px] leading-[1.2] md:leading-[1.4]">
-                Satisfied Clients
-              </div>
-            </div>
-            {/* PROJECTS */}
-            <div
-              className="relative flex-1 after:h-full after:w-[1px] after:bg-white/10 after:absolute
-              after:right-0 after:bottom-0"
+              I&apos;m a full stack engineer focused on{" "}
+              <span className="text-accent font-semibold">fintech</span> and
+              web platforms. I&apos;ve shipped payment integrations with Stripe
+              &amp; Plaid, built NestJS services for an e-learning platform, and
+              now build{" "}
+              <span className="text-accent font-semibold">
+                secure payment workflows
+              </span>{" "}
+              at Walee Technologies with Next.js, AWS and Redis.
+            </motion.p>
+            {/* COUNTERS */}
+            <motion.div
+              variants={fadeIn("right", 0.5)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="grid grid-cols-3 max-w-[520px] w-full mx-auto xl:mx-0"
             >
-              <div className="text-lg md:text-2xl xl:text-4xl text-accent font-extralight mb-1 md:mb-2">
-                <CountUp start={0} end={20} delay={2} duration={5} />+
-              </div>
-              <div className="text-xs mx-auto lg:mx-0 max-w-[100px] uppercase tracking-[1px] leading-[1.2] md:leading-[1.4]">
-                Finished Projects
-              </div>
-            </div>
-          </motion.div>
-        </div>
-        {/* ABOUT */}
-        <motion.div
-          variants={fadeIn("left", 0.4)}
-          initial="hidden"
-          animate="show"
-          exit="hidden"
-          className="flex flex-col w-full xl:max-w-[48%] h-[380px]"
-        >
-          <div className="flex gap-x-2 md:gap-x-4 xl:gap-x-8 my-2 md:mb-4 mx-auto xl:mx-0 ">
-            {aboutData.map((item, itemIndex) => {
-              return (
+              {stats.map((s, i) => (
                 <div
-                  key={itemIndex} // Add key prop here
-                  className={`${
-                    index === itemIndex &&
-                    "text-accent after:w-[100%] after:transition-all after:duration-300"
-                  } cursor-pointer capitalize text-sm sm:text-lg relative after:w-8 after:h-[2px] after:bg-white after:absolute after:left-0 after:-bottom-1`}
-                  onClick={() => setIndex(itemIndex)}
+                  key={s.label}
+                  className={`px-2 ${
+                    i < stats.length - 1 ? "border-r border-white/10" : ""
+                  }`}
                 >
-                  {item.title}
-                </div>
-              );
-            })}
-          </div>
-          {/* INFO */}
-          <div className="py-2 xl:py-6 flex flex-col gap-y-1 md:gap-y-4 items-center xl:items-start">
-            {aboutData[index].info.map((item, itemIndex) => {
-              return (
-                <div
-                  key={itemIndex} // Add key prop here
-                  className="flex-1 flex flex-col md:flex-row max-w-max gap-x-2 items-center text-white/60"
-                >
-                  {/* TITLE */}
-                  <div className="font-light mb-1 md:mb-0">{item.title}</div>
-                  <div className="hidden xl:flex">-</div>
-                  {/* STAGE/YEAR */}
-                  <div className="mb-3 md:mb-0">{item.stage}</div>
-                  {/* ICONS */}
-                  <div className="flex flex-row gap-x-2">
-                    {item.icons?.map((icon, iconIndex) => {
-                      return (
-                        <div
-                          key={iconIndex} // Add key prop here
-                          className="text-xl md:text-2xl text-white"
-                        >
-                          {icon}
-                        </div>
-                      );
-                    })}
+                  <div className="text-3xl xl:text-4xl text-accent font-extralight mb-1">
+                    <CountUp start={0} end={s.end} delay={1} duration={4} />
+                    {s.suffix}
+                  </div>
+                  <div className="text-[10px] sm:text-xs uppercase tracking-[1px] leading-[1.4] text-white/80">
+                    {s.label}
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* TABS */}
+          <motion.div
+            variants={fadeIn("left", 0.4)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="flex flex-col w-full xl:max-w-[52%]"
+          >
+            <div
+              role="tablist"
+              className="flex gap-x-6 mb-6 mx-auto xl:mx-0"
+            >
+              {tabs.map((t) => (
+                <button
+                  key={t}
+                  role="tab"
+                  aria-selected={tab === t}
+                  onClick={() => setTab(t)}
+                  className={`${
+                    tab === t ? "text-accent after:w-full" : "after:w-8"
+                  } capitalize text-base sm:text-lg relative pb-1 after:h-[2px] after:bg-white after:absolute after:left-0 after:-bottom-1 after:transition-all after:duration-300`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+
+            {tab === "skills" ? (
+              <div className="flex flex-col gap-y-4">
+                {skillGroups.map((group) => (
+                  <div
+                    key={group.title}
+                    className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4"
+                  >
+                    <div className="sm:w-[120px] shrink-0 text-xs uppercase tracking-widest text-white/50 sm:pt-2 text-center sm:text-left">
+                      {group.title}
+                    </div>
+                    <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
+                      {group.items.map(([name, icon]) => (
+                        <span
+                          key={name}
+                          className="inline-flex items-center gap-x-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/80 hover:border-accent/60 hover:text-white transition-colors"
+                        >
+                          <span className="text-accent text-sm sm:text-base">
+                            {icon}
+                          </span>
+                          {name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col gap-y-4">
+                {education.map((e) => (
+                  <div
+                    key={e.title}
+                    className="flex items-start gap-x-4 rounded-xl bg-white/5 border border-white/10 p-4 text-left"
+                  >
+                    <HiAcademicCap className="text-accent text-2xl shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-white">{e.title}</div>
+                      <div className="text-sm text-white/50">{e.stage}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        </div>
       </div>
     </div>
   );

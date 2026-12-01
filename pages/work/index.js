@@ -1,65 +1,67 @@
-// IMPORTING COMPONENTS
-import WorkSlider from "../../components/WorkSlider";
-import Bulb from "../../components/Bulb";
+// COMPONENTS
+import ProjectGrid from "../../components/ProjectGrid";
 import Circles from "../../components/Circles";
-// FRAMER-MOTION
+// MOTION
 import { motion } from "framer-motion";
-// VARIANTS
 import { fadeIn } from "../../variants";
-// SERVICES FUNCTION
+import { socials } from "../../data/site";
+
 const Work = () => {
   return (
-    <div className="h-full bg-primary/30 flex items-center md:mt-2 lg:mt-0 py-28 sm:py-24 md:py-28 xl:py-32 xl:mr-2">
+    <div className="bg-primary/30 xl:h-full">
       <Circles />
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row gap-x-12">
+      <div className="page-section">
+        <div className="container mx-auto flex flex-col xl:flex-row gap-8 xl:gap-x-12 xl:h-full xl:max-h-[calc(100vh-200px)]">
           {/* TEXT */}
-          <div className="text-center flex flex-col xl:w-[30vw] lg:text-left mb-2 xl:mb-0">
+          <div className="text-center xl:text-left xl:w-[26%] shrink-0 xl:pt-8">
             <motion.h2
               variants={fadeIn("up", 0.2)}
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="h2 mb-0 md:mb-2 xl:mt-8"
+              className="h2 mb-4"
             >
               My Work <span className="text-accent">.</span>
             </motion.h2>
             <motion.p
-              variants={fadeIn("up", 0.4)}
+              variants={fadeIn("up", 0.3)}
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="mb-2 max-w-[500px] lg:max-w-[400px] mx-auto lg:mx-0"
+              className="max-w-[500px] mx-auto xl:mx-0 mb-4"
             >
-              I have created a variety of{" "}
+              A selection of{" "}
               <span className="text-accent font-semibold">
-                innovative projects
+                personal and academic projects
               </span>{" "}
-              that showcase my skills in web development, design, and content
-              creation. My portfolio features{" "}
-              <span className="text-accent font-semibold">
-                dynamic web applications
-              </span>{" "}
-              and intuitive user interfaces, reflecting my passion for{" "}
-              <span className="text-accent font-semibold">
-                excellence and creativity
-              </span>
-              . Explore my work to see how I can bring your vision to life.
+              — web apps, a browser extension, ML and games. Client work from
+              my roles is listed under Experience.
             </motion.p>
+            <motion.a
+              variants={fadeIn("up", 0.35)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              href={socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-sm text-accent hover:underline"
+            >
+              More on GitHub →
+            </motion.a>
           </div>
-          {/* SLIDER */}
+          {/* GRID */}
           <motion.div
-            variants={fadeIn("down", 0.6)}
+            variants={fadeIn("down", 0.4)}
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="w-full xl:max-w-[65%]"
+            className="flex-1 xl:overflow-y-auto xl:pr-4 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
           >
-            <WorkSlider />
+            <ProjectGrid />
           </motion.div>
         </div>
       </div>
-      <Bulb />
     </div>
   );
 };

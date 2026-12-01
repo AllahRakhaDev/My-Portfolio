@@ -1,103 +1,59 @@
-// NEXT LINK
-import Link from "next/link";
-// IMPORTING FRAMER-MOTION
+// FRAMER-MOTION
 import { motion } from "framer-motion";
-// REACT ICONS
+// ICONS
 import {
   RiWhatsappLine,
   RiInstagramLine,
   RiFacebookLine,
   RiLinkedinLine,
   RiGithubLine,
-  // RiTelegramLine,
 } from "react-icons/ri";
-// import { SiFiverr } from "react-icons/si";
 import { TbBrandFiverr } from "react-icons/tb";
 import { FiDownload } from "react-icons/fi";
+import { profile, socials } from "../data/site";
 
-// SOCIAL FUNCTION
+const links = [
+  { label: "LinkedIn", href: socials.linkedin, icon: <RiLinkedinLine /> },
+  { label: "GitHub", href: socials.github, icon: <RiGithubLine /> },
+  { label: "WhatsApp", href: socials.whatsapp, icon: <RiWhatsappLine /> },
+  { label: "Fiverr", href: socials.fiverr, icon: <TbBrandFiverr /> },
+  { label: "Instagram", href: socials.instagram, icon: <RiInstagramLine /> },
+  { label: "Facebook", href: socials.facebook, icon: <RiFacebookLine /> },
+];
+
 const Socials = () => {
-  // HANDLE RESUME DOWNLOAD FUNCTION
-  const handleDownload = () => {
-    const resumeUrl = "/resume.pdf";
-    window.open(resumeUrl, "_blank");
-  };
-
   return (
-    <>
-      <motion.div
-        initial={{ z: 500, scale: 0 }}
-        animate={{ z: 0, scale: 1 }}
-        transition={{ duration: 1.1, delay: 0.5, ease: "easeInOut" }}
-        className="flex flex-row gap-x-5 text-lg md:text-xl xl:text-3xl"
+    <motion.div
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 1.1, delay: 0.5, ease: "easeInOut" }}
+      className="flex items-center gap-x-3 sm:gap-x-5"
+    >
+      <div className="flex items-center gap-x-3 sm:gap-x-4 text-xl xl:text-2xl">
+        {links.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.label}
+            title={link.label}
+            className="hover:text-accent transition-all duration-300"
+          >
+            {link.icon}
+          </a>
+        ))}
+      </div>
+      <a
+        href={profile.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-x-1.5 rounded-full border border-white/30 px-3 py-1 text-sm xl:text-base hover:border-accent hover:text-accent transition-all duration-300"
       >
-        <Link
-          href={"https://wa.me/923053442386"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <RiWhatsappLine />
-        </Link>
-        <Link
-          href={"https://www.instagram.com/allahrakhahsp.786/"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <RiInstagramLine />
-        </Link>
-        <Link
-          href={"https://www.facebook.com/rakha.zaidi.1"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <RiFacebookLine />
-        </Link>
-        <Link
-          href={"https://www.linkedin.com/in/allah-rakha-399831253/"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <RiLinkedinLine />
-        </Link>
-        <Link
-          href={"https://github.com/AllahRakha1234"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <RiGithubLine />
-        </Link>
-        <Link
-          href={"https://www.fiverr.com/arz_developer?public_mode=true"}
-          className="hover:text-accent transition-all duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {/* <RiTelegramLine /> */}
-          {/* <SiFiverr /> */}
-          <TbBrandFiverr />
-        </Link>
-      </motion.div>
-      <motion.div
-        initial={{ z: 500, scale: 0 }}
-        animate={{ z: 0, scale: 1 }}
-        transition={{ duration: 1.1, delay: 0.5, ease: "easeInOut" }}
-        className="md:mt-1"
-      >
-        <button
-          onClick={handleDownload}
-          className="text-white rounded-full hover:text-accent transition-all duration-300 
-            flex items-center"
-        >
-          <FiDownload className="mr-1 mb-1 text-2xl" />{" "}
-          <span className="text-xl">Resume</span>
-        </button>
-      </motion.div>
-    </>
+        <FiDownload />
+        <span>Resume</span>
+      </a>
+    </motion.div>
   );
 };
 

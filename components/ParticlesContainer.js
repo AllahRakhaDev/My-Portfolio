@@ -19,7 +19,7 @@ const ParticlesContainer = () => {
       init={paritclesInit}
       loaded={particlesLoaded}
       options={{
-        fullscreen: { enable: false },
+        fullScreen: { enable: false },
         background: {
           color: {
             value: "",
@@ -75,7 +75,7 @@ const ParticlesContainer = () => {
               enable: true,
               area: 800,
             },
-            value: 80,
+            value: 60,
           },
           opacity: {
             value: 0.5,

@@ -1,106 +1,149 @@
-// IMPORTING FRAMER-MOTION
+// FRAMER-MOTION
 import { motion } from "framer-motion";
-// IMPORTING VARIANTS
 import { fadeIn } from "../variants";
-// IMPORTING COMPONENTS
-import ProjectsBtn from "../components/ProjectsBtn";
-import Avatar from "../components/Avatar";
-import ParticlesContainer from "../components/ParticlesContainer";
-
-// REACT
+// NEXT
 import Image from "next/image";
+import Link from "next/link";
+// COMPONENTS
+import ProjectsBtn from "../components/ProjectsBtn";
+import ParticlesContainer from "../components/ParticlesContainer";
+import { profile } from "../data/site";
+// ICONS
+import { HiArrowRight } from "react-icons/hi2";
+import { FiDownload } from "react-icons/fi";
 
-// HOME FUNCTION
 const Home = () => {
-  // REDNER
   return (
-    // <div className="bg-primary/60 h-[85vh] xl:h-[100vh]">
-    <div className="bg-primary/60 h-screen">
-      {/* TEXT */}
-      <div className="w-full h-full bg-gradient-to-r from-primary/30 via-black/30 to-black/10">
-        <div className="text-center flex flex-col justify-center xl:pt-20 xl:text-left h-full container mx-auto">
-          {/* TITLE */}
-          <motion.h1
-            variants={fadeIn("down", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="-mt-48 xl:mt-0 text-2xl md:text-3xl font-bold leading-[1.3] xl:text-[2.7rem] xl:leading-[1.3] z-30"
-          >
-            Transforming Ideas <br /> Into{" "}
-            <span className="text-accent">Digital Reality</span>
-          </motion.h1>
-          {/* SUBTITLE */}
-          <motion.p
-            variants={fadeIn("down", 0.3)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="z-30 max-w-sm md:max-w-lg text-md md:text-xl xl:max-w-xl mx-auto xl:mx-0 mt-2 md:mt-5 mb-10 xl:mb-6"
-          >
-            I&apos;m a BSCS student at National University of Sciences &
-            Technology<span className="text-accent font-semibold"> (NUST)</span>
-            , Islamabad, currently on an exciting journey of exploration and
-            growth.
-          </motion.p>
-          {/* BUTTON */}
-          {/* <motion.div
-            variants={fadeIn("down", 0.4)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="flex -mt-8 xl:mt-0 justify-center xl:hidden relative"
-          >
-            <ProjectsBtn />
-          </motion.div> */}
-          <motion.div
-            variants={fadeIn("up", 0.4)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            id="homePageAvatarForSmallScreen"
-            className="z-30 w-full h-full max-h-[766px] max-w-[260px] md:max-w-[320px] absolute right-[24%] sm:right-[28%] md:right-[32%] lg:right-[35%]
-             -bottom-[50%]"
-          >
-            <div className="xl:hidden xl:max-w-none">
-              <Image
-                src="/ar.png"
-                height={678}
-                width={737}
-                className="translate-z-0 w-full h-full rotate-90"
-                alt="Avatar Image"
-              />
-            </div>
-          </motion.div>
-          <motion.div
-            variants={fadeIn("down", 0.4)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="hidden xl:flex"
-          >
-            <ProjectsBtn />
-          </motion.div>
-        </div>
-      </div>
-      {/* IMAGE */}
-      <div className="w-[800px] h-full absolute right-10 bottom-0">
-        {/* BG-IMAGE */}
-        <div className="bg-none xl:bg-explosion xl:bg-cover xl:bg-no-repeat xl:bg-right w-full h-full absolute mix-blend-color-dodge translate-z-0 "></div>
-        {/* PARTICLES */}
+    <div className="relative bg-primary/60 min-h-screen min-h-[100dvh] xl:min-h-0 xl:h-full overflow-hidden">
+      {/* GRADIENT */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-black/30 to-black/10" />
+
+      {/* RIGHT SIDE DECOR: explosion + particles */}
+      <div className="absolute inset-0 xl:left-auto xl:right-0 xl:w-[800px]">
+        <div className="hidden xl:block xl:bg-explosion xl:bg-cover xl:bg-no-repeat xl:bg-right w-full h-full absolute mix-blend-color-dodge translate-z-0 [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
         <ParticlesContainer />
-        {/* AVATAR */}
-        <motion.div
-          variants={fadeIn("up", 0.5)}
-          initial="hidden"
-          animate="show"
-          exit="hidden"
-          transition={{ duration: 1, ease: "easeInOut" }}
-          // className="w-full h-full max-h-[1266px] max-w-[1330px] absolute rotate-12 bottom-56 lg:-right-[10%]"
-          className="w-full h-full max-h-[766px] max-w-[320px] absolute -bottom-[42%] lg:right-[15%]"
-        >
-          <Avatar />
-        </motion.div>
+      </div>
+
+      {/* DESKTOP PORTRAIT (cut-out, anchored to the bottom) */}
+      <motion.div
+        variants={fadeIn("up", 0.5)}
+        initial="hidden"
+        animate="show"
+        exit="hidden"
+        className="hidden xl:block absolute bottom-0 right-[12%] w-[380px] 2xl:w-[440px] pointer-events-none"
+      >
+        <Image
+          src={profile.photo}
+          alt={`${profile.name} portrait`}
+          width={900}
+          height={1072}
+          priority
+          sizes="440px"
+          className="w-full h-auto [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+        />
+      </motion.div>
+
+      {/* CONTENT */}
+      <div className="page-section xl:items-center">
+        <div className="container mx-auto relative z-20">
+          <div className="flex flex-col items-center text-center xl:items-start xl:text-left xl:max-w-[560px]">
+            {/* MOBILE / TABLET PORTRAIT */}
+            <motion.div
+              variants={fadeIn("down", 0.2)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="xl:hidden mb-6 sm:mb-8 relative w-40 h-40 sm:w-52 sm:h-52 rounded-full p-[3px] bg-gradient-to-tr from-accent via-[#e838cc] to-[#4a22bd] shadow-[0_0_60px_-10px_rgba(241,48,36,0.6)]"
+            >
+              <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#2e2257] to-primary">
+                <Image
+                  src={profile.photo}
+                  alt={`${profile.name} portrait`}
+                  fill
+                  priority
+                  sizes="(min-width: 640px) 208px, 160px"
+                  className="object-cover object-top scale-110 translate-y-2"
+                />
+              </div>
+            </motion.div>
+
+            {/* EYEBROW */}
+            <motion.p
+              variants={fadeIn("down", 0.25)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="uppercase tracking-[0.12em] sm:tracking-[0.25em] text-[11px] sm:text-sm text-accent font-medium mb-3 whitespace-nowrap"
+            >
+              {profile.role} · Full Stack
+            </motion.p>
+
+            {/* TITLE */}
+            <motion.h1
+              variants={fadeIn("down", 0.3)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="text-[28px] sm:text-4xl xl:text-[2.9rem] font-bold leading-[1.25]"
+            >
+              Transforming Ideas <br /> Into{" "}
+              <span className="text-accent">Digital Reality</span>
+            </motion.h1>
+
+            {/* SUBTITLE */}
+            <motion.p
+              variants={fadeIn("down", 0.4)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="max-w-md sm:max-w-xl text-[15px] sm:text-lg mt-4 sm:mt-5"
+            >
+              I&apos;m a Software Engineer at{" "}
+              <span className="text-white font-medium">Walee Technologies</span>{" "}
+              and a CS graduate of{" "}
+              <span className="text-accent font-semibold">NUST</span>. I build
+              fintech, e-learning and web products with Next.js, React, Node.js
+              and NestJS.
+            </motion.p>
+
+            {/* CTA */}
+            <motion.div
+              variants={fadeIn("down", 0.5)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="mt-7 flex flex-wrap items-center justify-center xl:justify-start gap-3"
+            >
+              <Link
+                href="/work"
+                className="group inline-flex items-center gap-x-2 rounded-full bg-accent px-6 py-3 text-sm sm:text-base font-medium hover:bg-accent/90 transition-all duration-300"
+              >
+                View my work
+                <HiArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
+              </Link>
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-x-2 rounded-full border border-white/30 px-6 py-3 text-sm sm:text-base hover:border-accent hover:text-accent transition-all duration-300"
+              >
+                <FiDownload />
+                Download CV
+              </a>
+            </motion.div>
+
+            {/* ROTATING BUTTON (desktop) */}
+            <motion.div
+              variants={fadeIn("down", 0.6)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="hidden xl:flex mt-8"
+            >
+              <ProjectsBtn />
+            </motion.div>
+          </div>
+        </div>
       </div>
     </div>
   );

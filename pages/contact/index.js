@@ -1,159 +1,198 @@
-// COMPONETNS
+// COMPONENTS
 import Circles from "../../components/Circles";
-// FRMAER-MOTION
+// MOTION
 import { motion } from "framer-motion";
-// VARIANTS
 import { fadeIn } from "../../variants";
-// ICON
+// ICONS
 import { BsArrowRight } from "react-icons/bs";
+import { HiEnvelope, HiMapPin } from "react-icons/hi2";
+import { RiLinkedinLine, RiWhatsappLine } from "react-icons/ri";
 // EMAILJS
 import emailjs from "@emailjs/browser";
 import validator from "validator";
-// TOAST FUNCTION
+// TOAST
 import { Toaster } from "react-hot-toast";
 import { notifySuccess, notifyError } from "../../utils/utils";
 // REACT
 import { useState } from "react";
-// REACT ICONS
-import { MdEmail } from "react-icons/md";
+import { profile, socials } from "../../data/site";
 
-// TO SEND EMAIL TO RECIEVER
-const EMAIL_USER_ID = "ZlrD0g4QOHIgy6HWL";
+// EmailJS public keys (safe to expose; they are meant for client-side use)
+const EMAIL_PUBLIC_KEY = "ZlrD0g4QOHIgy6HWL";
 const EMAIL_SERVICE_ID = "service_tvqjusj";
 const EMAIL_TEMPLATE_ID = "template_4viftci";
-emailjs.init(EMAIL_USER_ID);
 
+const initialForm = { name: "", email: "", subject: "", message: "" };
 
-// CONTACT FUNCTION
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+  const [form, setForm] = useState(initialForm);
+  const [sending, setSending] = useState(false);
 
-  ///////////////////////////////////////////////////////////////////////////
-
-  ///////////////////////////////////////////////////////////////////////////
-
-  // HANDLEINPUT FUNCTION
   const handleInput = (e) => {
     const { name, value } = e.target;
-
-    if (name == "name") {
-      setName(value);
-    } else if (name == "email") {
-      setEmail(value);
-    } else if (name == "subject") {
-      setSubject(value);
-    } else if (name == "message") {
-      setMessage(value);
-    }
+    setForm((f) => ({ ...f, [name]: value }));
   };
-  // HANDLESENDBTN FUNCTION
-  const handleSendBtn = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (name == "" || email == "" || subject == "" || message == "") {
-      notifyError("Please fill all the Fields!");
+    const { name, email, subject, message } = form;
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+      notifyError("Please fill all the fields!");
       return;
     }
-    // VALIDATING EMAIL
     if (!validator.isEmail(email)) {
-      notifyError("Please enter a valid Email Address!");
+      notifyError("Please enter a valid email address!");
       return;
     }
-    // SENDING EMAIL TO OWNER
-    const emailData = {
-      to_name: "Allah Rakha",
-      user_name: name,
-      user_email: email,
-      to_email: "allahrakhahsp1234@gmail.com",
-      subject: subject,
-      message: message,
-    };
-
-    emailjs
-      .send(EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID, emailData)
-      .then((response) => {
-        console.log("Email sent successfully:", response);
-      })
-      .catch((error) => {
-        console.error("Error sending email:", error);
-      });
-    notifySuccess("Email sent Successfully!");
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
+    setSending(true);
+    try {
+      await emailjs.send(
+        EMAIL_SERVICE_ID,
+        EMAIL_TEMPLATE_ID,
+        {
+          to_name: profile.name,
+          user_name: name,
+          user_email: email,
+          to_email: profile.email,
+          subject,
+          message,
+        },
+        { publicKey: EMAIL_PUBLIC_KEY }
+      );
+      notifySuccess("Message sent — I'll get back to you soon!");
+      setForm(initialForm);
+    } catch (err) {
+      console.error("Error sending email:", err);
+      notifyError("Couldn't send the message. Please email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
-  // RETURNING
+  const contactItems = [
+    { icon: <HiEnvelope />, label: profile.email, href: `mailto:${profile.email}` },
+    { icon: <RiLinkedinLine />, label: "LinkedIn", href: socials.linkedin },
+    { icon: <RiWhatsappLine />, label: "WhatsApp", href: socials.whatsapp },
+    { icon: <HiMapPin />, label: profile.location, href: null },
+  ];
+
   return (
-    <div className="h-full bg-primary/30">
-      <Toaster />
-      <div className="container mx-auto h-full py-32 xl:py-28 text-center xl:text-left flex items-center justify-center">
-        {/* TEXT AND FORM */}
-        <div className="flex flex-col w-full max-w-[700px]">
+    <div className="bg-primary/30 xl:h-full">
+      <Toaster
+        position="top-center"
+        toastOptions={{ style: { background: "#1f2036", color: "#fff" } }}
+      />
+      <Circles />
+      <div className="page-section">
+        <div className="container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-x-16 items-center justify-center">
           {/* TEXT */}
-          <motion.h2
-            variants={fadeIn("up", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="h2 text-center mb-4"
-          >
-            Let&apos;s <span className="text-accent">connect.</span>
-          </motion.h2>
+          <div className="text-center xl:text-left xl:max-w-[380px]">
+            <motion.h2
+              variants={fadeIn("up", 0.2)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="h2 mb-4"
+            >
+              Let&apos;s <span className="text-accent">connect.</span>
+            </motion.h2>
+            <motion.p
+              variants={fadeIn("up", 0.3)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="mb-6"
+            >
+              Have a project, a role or just a question? Send a message and
+              I&apos;ll reply as soon as I can.
+            </motion.p>
+            <motion.ul
+              variants={fadeIn("up", 0.35)}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="flex flex-col gap-3 items-center xl:items-start"
+            >
+              {contactItems.map((c) => (
+                <li key={c.label} className="flex items-center gap-3 text-sm text-white/80">
+                  <span className="w-9 h-9 rounded-full bg-white/10 text-accent flex items-center justify-center text-lg">
+                    {c.icon}
+                  </span>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith("mailto") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      className="hover:text-accent transition-colors break-all"
+                    >
+                      {c.label}
+                    </a>
+                  ) : (
+                    <span>{c.label}</span>
+                  )}
+                </li>
+              ))}
+            </motion.ul>
+          </div>
+
           {/* FORM */}
           <motion.form
             variants={fadeIn("up", 0.4)}
             initial="hidden"
             animate="show"
             exit="hidden"
-            action=""
-            className="flex flex-1 flex-col w-full mx-auto gap-4 xl:gap-5"
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col w-full max-w-[620px] gap-4"
           >
-            {/* INPUT GROUP */}
-            <div className="flex gap-x-6 w-full">
+            <div className="flex flex-col sm:flex-row gap-4 w-full">
               <input
-                type="name"
-                className="input capitalize"
+                type="text"
+                className="input"
                 name="name"
-                value={name}
-                onChange={(e) => handleInput(e)}
-                placeholder="name"
+                autoComplete="name"
+                value={form.name}
+                onChange={handleInput}
+                placeholder="Name"
+                aria-label="Name"
               />
               <input
                 type="email"
                 className="input"
                 name="email"
-                value={email}
-                onChange={(e) => handleInput(e)}
-                placeholder="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleInput}
+                placeholder="Email"
+                aria-label="Email"
               />
             </div>
             <input
-              type="subject"
-              className="input capitalize"
+              type="text"
+              className="input"
               name="subject"
-              value={subject}
-              onChange={(e) => handleInput(e)}
-              placeholder="subject"
+              value={form.subject}
+              onChange={handleInput}
+              placeholder="Subject"
+              aria-label="Subject"
             />
             <textarea
               name="message"
-              placeholder="message capitalize"
-              value={message}
-              onChange={(e) => handleInput(e)}
+              placeholder="Message"
+              aria-label="Message"
+              value={form.message}
+              onChange={handleInput}
               className="textarea"
             />
             <button
-              className="btn flex items-center justify-center border border-white/50 max-w-[170px] rounded-full px-8 overflow-hidden hover:border-accent transition-all duration-300 group"
-              onClick={(e) => handleSendBtn(e)}
+              type="submit"
+              disabled={sending}
+              className="btn relative flex items-center justify-center self-center xl:self-start border border-white/50 w-[170px] rounded-full px-8 overflow-hidden hover:border-accent transition-all duration-300 group disabled:opacity-60"
             >
               <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
-                Let&apos;s talk
+                {sending ? "Sending…" : "Let's talk"}
               </span>
-              <BsArrowRight className="-translate-y-[120%] opacity-0 font-extrabold group-hover:flex group-hover:-translate-y-0 group-hover:opacity-100 transition-all duration-300 absolute text-[25px]" />
+              <BsArrowRight className="-translate-y-[120%] opacity-0 group-hover:flex group-hover:-translate-y-0 group-hover:opacity-100 transition-all duration-300 absolute text-[22px]" />
             </button>
           </motion.form>
         </div>

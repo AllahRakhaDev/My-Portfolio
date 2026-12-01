@@ -11,7 +11,9 @@ module.exports = {
   theme: {
     container: {
       padding: {
-        DEFAULT: "15px",
+        DEFAULT: "16px",
+        sm: "24px",
+        xl: "32px",
       },
     },
     screens: {
@@ -28,7 +30,6 @@ module.exports = {
       },
       backgroundImage: {
         explosion: 'url("/bg-explosion.png")',
-        circles: 'url("/bg-circles.png")',
         circleStar: 'url("/circle-star.svg")',
         site: 'url("/site-bg.svg")',
       },
@@ -36,14 +37,8 @@ module.exports = {
         "spin-slow": "spin 6s linear infinite",
       },
       fontFamily: {
-        // poppins: [`var(--font-sora)`, "sans-serif"],
         sora: [`var(--font-sora)`, "sans-serif"],
       },
-    },
-  },
-  container: {
-    padding: {
-      DEFAULT: "15px",
     },
   },
   plugins: [require("tailwind-scrollbar")],

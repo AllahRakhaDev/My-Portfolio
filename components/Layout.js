@@ -1,22 +1,39 @@
 // FONTS
-import { Sora } from "@next/font/google";
-// SETTING FONTS
+import { Sora } from "next/font/google";
+import Head from "next/head";
+// COMPONENTS
+import Nav from "../components/Nav";
+import Header from "../components/Header";
+import TopLeftImg from "../components/TopLeftImg";
+import { profile } from "../data/site";
+
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-sora",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
 });
-// IMPORTING COMPONENTS
-import Nav from "../components/Nav";
-import Header from "../components/Header";
-import TopLeftImg from "../components/TopLeftImg";
 
-// LAYOUT FUNCTION
 const Layout = ({ children }) => {
+  const title = `${profile.name} — ${profile.role}`;
+  const description =
+    "Software Engineer & Full Stack Developer building fintech, e-learning and web products with Next.js, React, Node.js and NestJS.";
   return (
     <div
-      className={`page bg-site text-white bg-cover bg-no-repeat relative ${sora.variable} font-sora`}
+      className={`page bg-site text-white bg-cover bg-no-repeat bg-fixed relative ${sora.variable} font-sora`}
     >
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#131424" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={profile.photo} />
+        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+      </Head>
       <TopLeftImg />
       <Nav />
       <Header />

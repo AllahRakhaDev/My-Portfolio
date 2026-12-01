@@ -2,29 +2,30 @@
 import Link from "next/link";
 // FRAMER-MOTION
 import { motion } from "framer-motion";
-// IMPORTING COMPONENT
+// COMPONENTS
 import Socials from "../components/Socials";
-// HEADER FUNCTION
+import { profile } from "../data/site";
+
 const Header = () => {
   return (
-    <header className="absolute z-30 w-full flex items-center xl:px-0 xl:h-[90px]">
-      <div className="container mx-auto">
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-y-2 py-2 px-8 md:px-24">
+    <header className="absolute top-0 inset-x-0 z-30">
+      <div className="container mx-auto xl:pr-28">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-y-3 py-4 sm:py-6 xl:py-8">
           {/* NAME */}
-          <Link href={"/"} className="cursor-pointer">
-            <motion.h1
-              initial={{ z: 500, scale: 0 }}
-              animate={{ z: 0, scale: 1 }}
+          <Link href="/" aria-label="Go to home page">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 1.1, delay: 0.5, ease: "easeInOut" }}
-              className="lg sm:text-xl md:text-2xl xl:text-4xl"
+              className="text-2xl md:text-3xl xl:text-4xl"
             >
-             <div className="headerTitle py-4 lg:py-0">
-              <span className="transition-all duration-300">Allah Rakha</span>
-              <span className="transition-all duration-300"> Allah Rakha</span>
-             </div>
-            </motion.h1>
+              <div className="headerTitle">
+                <span>{profile.name}</span>
+                <span aria-hidden="true">{profile.name}</span>
+              </div>
+            </motion.div>
           </Link>
-          {/* SOCIALS */}
+          {/* SOCIALS + RESUME */}
           <Socials />
         </div>
       </div>
