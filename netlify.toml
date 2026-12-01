@@ -6,3 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Netlify didn't apply the Next.js runtime automatically on this site,
+# which made it upload .next as plain files (404 everywhere). Load it explicitly.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
