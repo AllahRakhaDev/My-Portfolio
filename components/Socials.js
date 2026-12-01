@@ -1,24 +1,15 @@
 // FRAMER-MOTION
 import { motion } from "framer-motion";
 // ICONS
-import {
-  RiWhatsappLine,
-  RiInstagramLine,
-  RiFacebookLine,
-  RiLinkedinLine,
-  RiGithubLine,
-} from "react-icons/ri";
-import { TbBrandFiverr } from "react-icons/tb";
+import { RiLinkedinLine, RiGithubLine, RiMailLine } from "react-icons/ri";
 import { FiDownload } from "react-icons/fi";
 import { profile, socials } from "../data/site";
 
+// Kept to the links a hiring manager actually checks.
 const links = [
   { label: "LinkedIn", href: socials.linkedin, icon: <RiLinkedinLine /> },
   { label: "GitHub", href: socials.github, icon: <RiGithubLine /> },
-  { label: "WhatsApp", href: socials.whatsapp, icon: <RiWhatsappLine /> },
-  { label: "Fiverr", href: socials.fiverr, icon: <TbBrandFiverr /> },
-  { label: "Instagram", href: socials.instagram, icon: <RiInstagramLine /> },
-  { label: "Facebook", href: socials.facebook, icon: <RiFacebookLine /> },
+  { label: "Email", href: `mailto:${profile.email}`, icon: <RiMailLine /> },
 ];
 
 const Socials = () => {
@@ -27,14 +18,14 @@ const Socials = () => {
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{ duration: 1.1, delay: 0.5, ease: "easeInOut" }}
-      className="flex items-center gap-x-3 sm:gap-x-5"
+      className="flex items-center gap-x-4 sm:gap-x-5"
     >
-      <div className="flex items-center gap-x-3 sm:gap-x-4 text-xl xl:text-2xl">
+      <div className="flex items-center gap-x-4 text-xl xl:text-2xl">
         {links.map((link) => (
           <a
             key={link.label}
             href={link.href}
-            target="_blank"
+            target={link.href.startsWith("mailto") ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={link.label}
             title={link.label}
@@ -45,13 +36,12 @@ const Socials = () => {
         ))}
       </div>
       <a
-        href={profile.resume}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={profile.cv}
+        download={profile.cvFileName}
         className="flex items-center gap-x-1.5 rounded-full border border-white/30 px-3 py-1 text-sm xl:text-base hover:border-accent hover:text-accent transition-all duration-300"
       >
         <FiDownload />
-        <span>Resume</span>
+        <span>CV</span>
       </a>
     </motion.div>
   );

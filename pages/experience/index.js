@@ -29,12 +29,12 @@ const Experience = () => {
               exit="hidden"
               className="max-w-[500px] mx-auto xl:mx-0"
             >
-              Where I&apos;ve worked and what I&apos;ve built — from AR face
-              filters to{" "}
+              2+ years building{" "}
               <span className="text-accent font-semibold">
-                fintech payment platforms
-              </span>
-              .
+                fintech and edtech products
+              </span>{" "}
+              in production — payments, banking Mini Apps, admin tools and
+              SEO that ranks #1.
             </motion.p>
           </div>
 

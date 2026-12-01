@@ -103,8 +103,9 @@ const Contact = () => {
               exit="hidden"
               className="mb-6"
             >
-              Have a project, a role or just a question? Send a message and
-              I&apos;ll reply as soon as I can.
+              Hiring for a full stack role, or have a project in mind? Send a
+              message and I&apos;ll reply as soon as I can.{" "}
+              <span className="text-white/80">{profile.availability}.</span>
             </motion.p>
             <motion.ul
               variants={fadeIn("up", 0.35)}

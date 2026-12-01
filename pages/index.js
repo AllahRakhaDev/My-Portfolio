@@ -46,7 +46,7 @@ const Home = () => {
       {/* CONTENT */}
       <div className="page-section xl:items-center">
         <div className="container mx-auto relative z-20">
-          <div className="flex flex-col items-center text-center xl:items-start xl:text-left xl:max-w-[560px]">
+          <div className="flex flex-col items-center text-center xl:items-start xl:text-left xl:max-w-[640px]">
             {/* MOBILE / TABLET PORTRAIT */}
             <motion.div
               variants={fadeIn("down", 0.2)}
@@ -73,9 +73,9 @@ const Home = () => {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="uppercase tracking-[0.12em] sm:tracking-[0.25em] text-[11px] sm:text-sm text-accent font-medium mb-3 whitespace-nowrap"
+              className="uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[11px] sm:text-xs xl:text-[13px] text-accent font-medium mb-3"
             >
-              {profile.role} · Full Stack
+              {profile.role} · {profile.stack}
             </motion.p>
 
             {/* TITLE */}
@@ -84,10 +84,11 @@ const Home = () => {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="text-[28px] sm:text-4xl xl:text-[2.9rem] font-bold leading-[1.25]"
+              className="text-[28px] sm:text-4xl xl:text-[2.7rem] font-bold leading-[1.2]"
             >
-              Transforming Ideas <br /> Into{" "}
-              <span className="text-accent">Digital Reality</span>
+              I build <span className="text-accent">fintech products</span>{" "}
+              <br className="hidden sm:block" />
+              used by 200,000+ people.
             </motion.h1>
 
             {/* SUBTITLE */}
@@ -98,12 +99,11 @@ const Home = () => {
               exit="hidden"
               className="max-w-md sm:max-w-xl text-[15px] sm:text-lg mt-4 sm:mt-5"
             >
-              I&apos;m a Software Engineer at{" "}
-              <span className="text-white font-medium">Walee Technologies</span>{" "}
-              and a CS graduate of{" "}
-              <span className="text-accent font-semibold">NUST</span>. I build
-              fintech, e-learning and web products with Next.js, React, Node.js
-              and NestJS.
+              Full stack developer at{" "}
+              <span className="text-white font-medium">Walee Technologies</span>
+              . I build Next.js and Node.js products — from Mini Apps inside
+              Easypaisa, Zindagi, Askari and Digitt to Stripe &amp; Plaid
+              payment backends. {profile.availability}.
             </motion.p>
 
             {/* CTA */}
@@ -122,9 +122,8 @@ const Home = () => {
                 <HiArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
               <a
-                href={profile.resume}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={profile.cv}
+                download={profile.cvFileName}
                 className="inline-flex items-center gap-x-2 rounded-full border border-white/30 px-6 py-3 text-sm sm:text-base hover:border-accent hover:text-accent transition-all duration-300"
               >
                 <FiDownload />

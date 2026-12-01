@@ -4,40 +4,40 @@ import { MdDeveloperMode, MdStorage } from "react-icons/md";
 
 export const serviceData = [
   {
-    icon: <MdDeveloperMode />,
-    title: "Full Stack Web Apps",
-    description:
-      "End-to-end web applications with Next.js, React, Node.js and NestJS — from database design to polished UI.",
-  },
-  {
     icon: <RxLockClosed />,
     title: "Fintech & Payments",
     description:
-      "Payment APIs and secure financial workflows with Stripe and Plaid, plus admin dashboards to monitor transactions.",
+      "Payment and balance flows with Stripe and Plaid, banking Mini Apps, cron-driven transaction processing and security for financial workflows.",
+  },
+  {
+    icon: <MdDeveloperMode />,
+    title: "Full Stack Web Apps",
+    description:
+      "Next.js (SSR/ISR) front ends on top of Node.js, Express and NestJS services — built and maintained in production teams.",
   },
   {
     icon: <RxRocket />,
-    title: "API Development",
+    title: "APIs & Integrations",
     description:
-      "Robust REST APIs and third-party integrations (payments, Meta, AWS) with authentication and clean architecture.",
+      "REST and WebSocket APIs with JWT auth, plus integrations with Stripe, Plaid, Meta APIs and AWS S3.",
   },
   {
     icon: <RxDesktop />,
-    title: "Responsive Frontends",
+    title: "Admin Panels & CRMs",
     description:
-      "Accessible, pixel-perfect interfaces with Tailwind, MUI and Shadcn that work on every screen size.",
+      "Internal tools with role- and permission-based access (RBAC), data exports and Retool dashboards for operations teams.",
   },
   {
     icon: <MdStorage />,
-    title: "Databases",
+    title: "Databases & Cloud",
     description:
-      "Schema design and optimisation with MongoDB, PostgreSQL and MySQL using Prisma, TypeORM and Mongoose.",
+      "PostgreSQL, MongoDB, MySQL and Redis with Prisma, TypeORM or Mongoose, deployed on AWS EC2 with PM2 or Docker.",
   },
   {
     icon: <RxLightningBolt />,
     title: "Performance & SEO",
     description:
-      "SSR/ISR, caching with Redis, Core Web Vitals and SEO improvements so your product loads fast and ranks well.",
+      "Technical SEO and performance work — took Quick Topups to 100/100 Ahrefs Site Health and #1 on Google for its main keyword.",
   },
 ];
 

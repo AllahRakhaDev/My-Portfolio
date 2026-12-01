@@ -16,7 +16,7 @@ const sora = Sora({
 const Layout = ({ children }) => {
   const title = `${profile.name} — ${profile.role}`;
   const description =
-    "Software Engineer & Full Stack Developer building fintech, e-learning and web products with Next.js, React, Node.js and NestJS.";
+    "Full stack developer with 2+ years building fintech and edtech products with Next.js, Node.js, NestJS and TypeScript — banking Mini Apps, Stripe & Plaid payments, and platforms with 200,000+ users.";
   return (
     <div
       className={`page bg-site text-white bg-cover bg-no-repeat bg-fixed relative ${sora.variable} font-sora`}

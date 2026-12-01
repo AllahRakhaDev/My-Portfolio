@@ -3,32 +3,35 @@ import {
   SiTypescript,
   SiJavascript,
   SiPython,
-  SiCplusplus,
-  SiPhp,
   SiReact,
   SiNextdotjs,
+  SiAngular,
   SiRedux,
   SiTailwindcss,
   SiMui,
+  SiChartdotjs,
   SiNodedotjs,
   SiExpress,
   SiNestjs,
   SiFastapi,
-  SiMongodb,
-  SiMysql,
-  SiPostgresql,
-  SiPrisma,
-  SiRedis,
-  SiDocker,
-  SiAmazonaws,
-  SiGit,
-  SiVercel,
-  SiSupabase,
-  SiCloudflare,
   SiSocketdotio,
+  SiMongodb,
+  SiPostgresql,
+  SiMysql,
+  SiRedis,
+  SiPrisma,
+  SiAmazonaws,
+  SiDocker,
+  SiPm2,
+  SiVercel,
+  SiCloudflare,
+  SiSupabase,
+  SiGit,
   SiStripe,
+  SiMeta,
+  SiRetool,
 } from "react-icons/si";
-import { HiAcademicCap } from "react-icons/hi2";
+import { HiAcademicCap, HiBuildingLibrary } from "react-icons/hi2";
 // REACT
 import { useState } from "react";
 import CountUp from "react-countup";
@@ -46,18 +49,18 @@ const skillGroups = [
       ["TypeScript", <SiTypescript key="ts" />],
       ["JavaScript", <SiJavascript key="js" />],
       ["Python", <SiPython key="py" />],
-      ["C/C++", <SiCplusplus key="cpp" />],
-      ["PHP", <SiPhp key="php" />],
     ],
   },
   {
     title: "Frontend",
     items: [
       ["React", <SiReact key="react" />],
-      ["Next.js", <SiNextdotjs key="next" />],
+      ["Next.js (SSR/ISR)", <SiNextdotjs key="next" />],
+      ["Angular", <SiAngular key="ng" />],
       ["Redux / Zustand", <SiRedux key="redux" />],
       ["Tailwind CSS", <SiTailwindcss key="tw" />],
-      ["Material UI", <SiMui key="mui" />],
+      ["MUI", <SiMui key="mui" />],
+      ["Chart.js", <SiChartdotjs key="chart" />],
     ],
   },
   {
@@ -67,29 +70,38 @@ const skillGroups = [
       ["Express", <SiExpress key="express" />],
       ["NestJS", <SiNestjs key="nest" />],
       ["FastAPI", <SiFastapi key="fastapi" />],
-      ["Socket.IO", <SiSocketdotio key="socket" />],
-      ["Stripe / Plaid", <SiStripe key="stripe" />],
+      ["WebSockets", <SiSocketdotio key="socket" />],
     ],
   },
   {
     title: "Databases",
     items: [
-      ["MongoDB", <SiMongodb key="mongo" />],
       ["PostgreSQL", <SiPostgresql key="pg" />],
+      ["MongoDB", <SiMongodb key="mongo" />],
       ["MySQL", <SiMysql key="mysql" />],
-      ["Prisma", <SiPrisma key="prisma" />],
       ["Redis", <SiRedis key="redis" />],
+      ["Prisma / TypeORM", <SiPrisma key="prisma" />],
     ],
   },
   {
     title: "Cloud & Tools",
     items: [
-      ["AWS", <SiAmazonaws key="aws" />],
+      ["AWS (EC2, S3)", <SiAmazonaws key="aws" />],
       ["Docker", <SiDocker key="docker" />],
-      ["Git", <SiGit key="git" />],
+      ["PM2", <SiPm2 key="pm2" />],
       ["Vercel", <SiVercel key="vercel" />],
-      ["Supabase", <SiSupabase key="supabase" />],
       ["Cloudflare", <SiCloudflare key="cf" />],
+      ["Supabase", <SiSupabase key="supabase" />],
+      ["Git", <SiGit key="git" />],
+    ],
+  },
+  {
+    title: "Integrations",
+    items: [
+      ["Stripe", <SiStripe key="stripe" />],
+      ["Plaid", <HiBuildingLibrary key="plaid" />],
+      ["Meta APIs", <SiMeta key="meta" />],
+      ["Retool", <SiRetool key="retool" />],
     ],
   },
 ];
@@ -97,9 +109,9 @@ const skillGroups = [
 const tabs = ["skills", "education"];
 
 const stats = [
-  { end: 2, suffix: "+", label: "Years of experience" },
-  { end: 3, suffix: "", label: "Companies" },
-  { end: 20, suffix: "+", label: "Finished projects" },
+  { end: 2, suffix: "+", label: "Years in production" },
+  { end: 200, suffix: "K+", label: "Verified users served" },
+  { end: 4, suffix: "", label: "Banking Mini Apps" },
 ];
 
 const About = () => {
@@ -118,7 +130,7 @@ const About = () => {
               exit="hidden"
               className="h2 mb-4 xl:mb-6"
             >
-              Building products that <span className="text-accent">matter</span>.
+              Shipping products people <span className="text-accent">use</span>.
             </motion.h2>
             <motion.p
               variants={fadeIn("right", 0.4)}
@@ -127,15 +139,14 @@ const About = () => {
               exit="hidden"
               className="max-w-[560px] mx-auto xl:mx-0 text-[15px] sm:text-base mb-8 xl:mb-10"
             >
-              I&apos;m a full stack engineer focused on{" "}
-              <span className="text-accent font-semibold">fintech</span> and
-              web platforms. I&apos;ve shipped payment integrations with Stripe
-              &amp; Plaid, built NestJS services for an e-learning platform, and
-              now build{" "}
-              <span className="text-accent font-semibold">
-                secure payment workflows
-              </span>{" "}
-              at Walee Technologies with Next.js, AWS and Redis.
+              I&apos;m a full stack developer with 2+ years building{" "}
+              <span className="text-accent font-semibold">fintech</span> and{" "}
+              <span className="text-accent font-semibold">edtech</span>{" "}
+              products. At Walee Technologies I work on Quick Topups and built
+              Mini Apps for four Pakistani banking and wallet apps. Before that
+              I built Stripe &amp; Plaid payment APIs and NestJS services at NESL
+              IT. I care about clean APIs, fast pages and SEO that actually
+              ranks.
             </motion.p>
             {/* COUNTERS */}
             <motion.div
@@ -227,7 +238,10 @@ const About = () => {
                     <HiAcademicCap className="text-accent text-2xl shrink-0 mt-0.5" />
                     <div>
                       <div className="text-white">{e.title}</div>
-                      <div className="text-sm text-white/50">{e.stage}</div>
+                      <div className="text-sm text-white/50">
+                        {e.stage}
+                        {e.detail && ` · ${e.detail}`}
+                      </div>
                     </div>
                   </div>
                 ))}

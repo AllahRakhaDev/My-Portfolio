@@ -22,7 +22,7 @@ const Services = () => {
                 exit="hidden"
                 className="h2 mb-4"
               >
-                My Services <span className="text-accent">.</span>
+                What I do <span className="text-accent">.</span>
               </motion.h2>
               <motion.p
                 variants={fadeIn("up", 0.3)}
@@ -31,15 +31,11 @@ const Services = () => {
                 exit="hidden"
                 className="max-w-[500px] mx-auto xl:mx-0"
               >
-                I specialise in{" "}
+                The kind of work I do day to day —{" "}
                 <span className="text-accent font-semibold">
-                  full stack development
-                </span>{" "}
-                — fast, secure and scalable products built with{" "}
-                <span className="text-accent font-semibold">
-                  Next.js, Node.js and NestJS
+                  fintech, full stack and the tooling around it
                 </span>
-                , from the first API to production on AWS.
+                . Available for full-time roles and select freelance projects.
               </motion.p>
             </div>
             {/* GRID */}

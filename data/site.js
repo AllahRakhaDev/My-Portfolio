@@ -1,23 +1,22 @@
 // Single source of truth for the portfolio's personal content.
-// Update this file when your CV changes.
+// Keep this in sync with the CV in /public/Allah-Rakha-CV.pdf.
 
 export const profile = {
   name: "Allah Rakha",
-  role: "Software Engineer",
-  tagline: "Full Stack Developer · MERN · Next.js",
+  role: "Full Stack Developer",
+  stack: "Next.js · Node.js · TypeScript",
   location: "Pakistan",
+  availability: "Open to remote work & relocation",
   email: "allahrakhahsp1234@gmail.com",
-  resume: "/resume.pdf",
+  cv: "/Allah-Rakha-CV.pdf",
+  cvFileName: "Allah-Rakha-CV.pdf",
   photo: "/profile.webp",
 };
 
 export const socials = {
-  whatsapp: "https://wa.me/923053442386",
   linkedin: "https://www.linkedin.com/in/allah-rakha-399831253/",
   github: "https://github.com/AllahRakhaDev",
-  instagram: "https://www.instagram.com/allahrakhahsp.786/",
-  facebook: "https://www.facebook.com/rakha.zaidi.1",
-  fiverr: "https://www.fiverr.com/arz_developer?public_mode=true",
+  whatsapp: "https://wa.me/923053442386",
 };
 
 export const experience = [
@@ -27,11 +26,14 @@ export const experience = [
     period: "Sep 2025 – Present",
     mode: "Onsite",
     points: [
-      "Working on fintech products — payment APIs, security features and financial workflows — including Quick Topups, a platform for gaming top-ups, gift cards and digital subscriptions.",
-      "Building and maintaining Next.js + MUI applications (including Mini Apps), integrating backend services with AWS and Redis.",
-      "Integrated Meta APIs for traffic tracking & analytics; improved SEO, performance and security of payment flows.",
+      "Develop and maintain Quick Topups, a Next.js platform for game top-ups, gift cards and digital subscriptions with 200,000+ verified users, in a 10-member team.",
+      "Built 4 Mini Apps with Next.js and MUI that run inside partner banking and wallet apps (Easypaisa, Zindagi, Askari, Digitt), integrated with backend services on AWS and Redis.",
+      "Built an internal CRM with role- and permission-based access control (RBAC) that runs the whole website's operations.",
+      "Built repurchase flows, data exports and cron jobs for automated balance updates and transaction processing.",
+      "Took technical SEO to a 100/100 Ahrefs Site Health score and a #1 Google ranking for “gaming vouchers”.",
+      "Integrated Meta APIs for traffic tracking and analytics, and built security features for payment workflows.",
     ],
-    tags: ["Next.js", "MUI", "AWS", "Redis", "Fintech"],
+    tags: ["Next.js", "MUI", "AWS", "Redis", "RBAC", "SEO"],
   },
   {
     company: "NESL IT",
@@ -39,11 +41,11 @@ export const experience = [
     period: "Jan 2025 – Aug 2025",
     mode: "Onsite",
     points: [
-      "ChipDebt — Node.js backend APIs integrating Stripe & Plaid, plus a Retool admin panel for transactions, accounts and financial metrics.",
-      "Turtled (EdTech) — NestJS services for auth, course/content management and search; React/Next.js frontend with SSR/ISR.",
-      "Radiology & GreenSolutions — responsive, accessible UI components integrated with REST APIs.",
+      "ChipDebt (fintech) — built 15+ Node.js REST endpoints for transactions, balances and Stripe payments with Plaid integration, plus a Retool admin panel for transactions, accounts and financial metrics.",
+      "TurtlEd, K-12 tutoring for 1,500+ students — built NestJS services for authentication, content management and search, plus Next.js modules with dynamic routing and SSR/ISR.",
+      "Radiology & GreenSolutions — built responsive, accessible React components integrated with REST APIs.",
     ],
-    tags: ["Node.js", "NestJS", "Stripe", "Plaid", "Next.js"],
+    tags: ["Node.js", "NestJS", "Next.js", "Stripe", "Plaid", "Retool"],
   },
   {
     company: "Walee Technologies",
@@ -51,110 +53,114 @@ export const experience = [
     period: "Aug 2024 – Mar 2025",
     mode: "Onsite",
     points: [
-      "AR FaceStudio — AR app with real-time face tracking, landmark detection and custom filters (Dlib, OpenCV, MediaPipe, Next.js).",
-      "NUST Billing System — MERN app for viewing/downloading bills with an admin panel for invoice management.",
+      "AR FaceStudio — collaborated on a real-time AR face-filter app built with Next.js and MediaPipe.",
+      "NUST Billing System — built a MERN web app used by 200+ households to view and download bills, with an admin panel for invoices.",
     ],
-    tags: ["OpenCV", "MediaPipe", "MERN"],
+    tags: ["Next.js", "MediaPipe", "MERN"],
   },
   {
-    company: "Oasis Infobyte",
-    role: "MERN Stack Intern",
-    period: "Oct 2023 – Nov 2023",
+    company: "Freelance",
+    role: "Full Stack Developer (Part-time)",
+    period: "Nov 2023 – Present",
     mode: "Remote",
     points: [
-      "Built a custom pizza-ordering web app (MERN, Redux, EmailJS) with auth, password recovery, admin controls and automated email alerts.",
+      "Stamping Platform — proof-of-work platform issuing tamper-evident certificates: Angular front end, Node.js/Express APIs and Python services for SHA-256 hashing and Bitcoin-anchored OpenTimestamps.",
+      "Added JWT auth, PDF certificate generation, S3 storage with presigned URLs, password-protected share links and email confirmations; deployed on AWS EC2 with PM2.",
+      "Correlation Analytics Tool — Angular app that imports CSV/Excel data, calculates correlation coefficients and plots them with Chart.js.",
     ],
-    tags: ["MERN", "Redux"],
-  },
-  {
-    company: "NUST Robotics Club",
-    role: "Deputy Director Web & IT",
-    period: "Dec 2023 – Mar 2024",
-    mode: "Islamabad",
-    points: [
-      "Led development of the society's website and oversaw its delivery.",
-    ],
-    tags: ["Leadership", "Web"],
+    tags: ["Angular", "Express", "Python", "AWS EC2", "S3"],
   },
 ];
 
 export const education = [
   {
     title: "BS Computer Science — NUST, Islamabad",
-    stage: "2021 – 2025",
-  },
-  {
-    title: "Pre-Engineering — PGC, Hasilpur",
-    stage: "2019 – 2021",
+    detail: "CGPA 3.35 / 4.00",
+    stage: "Nov 2021 – May 2025",
   },
 ];
 
+// Featured work. `image` is optional; cards without one show a styled header.
 export const projects = [
   {
-    title: "TextUtils Website",
-    stack: "React",
-    image: "/textutils.png",
-    github: "https://github.com/AllahRakhaDev/TextUtils-Website",
-    live: "https://arztextutils.netlify.app/",
-    video: "https://youtu.be/WsPFi-uHyJQ",
+    title: "Quick Topups",
+    context: "Walee Technologies",
+    category: "Fintech · E-commerce",
+    icon: "bolt",
+    summary:
+      "Platform for game top-ups, gift cards and digital subscriptions, plus the internal CRM that runs it.",
+    highlights: [
+      "200,000+ verified users",
+      "#1 on Google for “gaming vouchers”",
+      "100/100 Ahrefs Site Health",
+    ],
+    stack: ["Next.js", "MUI", "AWS", "Redis"],
+    live: "https://quicktopups.com/",
   },
   {
-    title: "Portfolio Website",
-    stack: "Next.js · Tailwind",
-    image: "/portfolio.png",
-    github: "https://github.com/AllahRakhaDev/My-Portfolio",
-    live: "https://arzportfolio.netlify.app/",
-    video: "https://youtu.be/hVKhNwoRBvc",
+    title: "Banking & Wallet Mini Apps",
+    context: "Walee Technologies",
+    category: "Fintech",
+    icon: "phone",
+    summary:
+      "Four Mini Apps that run inside Easypaisa, Zindagi, Askari and Digitt, connected to backend services on AWS.",
+    highlights: ["4 partner apps", "Payment & balance flows"],
+    stack: ["Next.js", "MUI", "AWS", "Redis"],
   },
   {
-    title: "Pizza Portal",
-    stack: "MERN · Redux",
-    image: "/pizzaImg1.png",
-    github: "https://github.com/AllahRakhaDev/Pizza-Website-OIBSIP",
-    live: "",
-    video: "https://www.youtube.com/watch?v=rG8hTS3GYDA",
+    title: "TurtlEd",
+    context: "NESL IT",
+    category: "EdTech",
+    image: "/projects/turtled.webp",
+    summary:
+      "K-12 tutoring platform. I built NestJS services for auth, content and search, and Next.js modules with SSR/ISR.",
+    highlights: ["1,500+ students"],
+    stack: ["NestJS", "Next.js", "TypeScript"],
+    live: "https://www.withturtled.com/",
   },
   {
-    title: "Chroma — Extension for Color-Blind People",
-    stack: "Browser Extension",
-    image: "/chroma.png",
+    title: "ChipDebt",
+    context: "NESL IT",
+    category: "Fintech",
+    icon: "card",
+    summary:
+      "Fintech backend: REST APIs for transactions, balances and payments, plus a Retool admin panel.",
+    highlights: ["15+ REST endpoints", "Stripe & Plaid"],
+    stack: ["Node.js", "Express", "Stripe", "Plaid", "Retool"],
+  },
+  {
+    title: "Stamping Platform",
+    context: "Freelance",
+    category: "Security · Certificates",
+    icon: "shield",
+    summary:
+      "Issues tamper-evident certificates using SHA-256 hashing and Bitcoin-anchored OpenTimestamps, with secure share links.",
+    highlights: ["JWT auth & S3 presigned URLs", "Deployed on AWS EC2"],
+    stack: ["Angular", "Node.js", "Python", "AWS"],
+  },
+  {
+    title: "NUST Billing System",
+    context: "Walee Technologies",
+    category: "Web App",
+    icon: "receipt",
+    summary:
+      "Residents view and download their bills; admins create and manage invoices.",
+    highlights: ["200+ households"],
+    stack: ["MongoDB", "Express", "React", "Node.js"],
+  },
+];
+
+// Older personal projects, shown as a compact list under the featured work.
+export const sideProjects = [
+  {
+    title: "Chroma — browser extension for colour-blind users",
+    stack: "JavaScript",
     github:
       "https://github.com/AllahRakhaDev/Chroma--An-Extension-For-Color-Blind-People",
-    live: "",
-    video: "https://youtu.be/SmnV6U5QOrY",
   },
   {
-    title: "Hybrid Book Recommender",
-    stack: "Python · Streamlit",
-    image: "/book.png",
+    title: "Hybrid Book Recommendation System",
+    stack: "Python · ML",
     github: "https://github.com/AllahRakhaDev/Hybrid-Book-Recommendation-System",
-    live: "",
-    video: "https://youtu.be/HKs5yQUEzJU",
-  },
-  {
-    title: "Responsive Restaurant Website",
-    stack: "React",
-    image: "/rest2.png",
-    github:
-      "https://github.com/AllahRakhaDev/Restaurant-_TempConv-Websites-InfoAidTech",
-    live: "",
-    video: "https://youtu.be/tgAoY-iBHag",
-  },
-  {
-    title: "Catalog App",
-    stack: "Flutter",
-    image: "/catalog.png",
-    github: "https://github.com/AllahRakhaDev/Flutter-Catalog-App",
-    live: "",
-    video: "https://youtu.be/iKek1uv7ydQ",
-  },
-  {
-    title: "Ping Pong & Brick Breaker",
-    stack: "Python",
-    image: "/collide.png",
-    github:
-      "https://github.com/AllahRakhaDev/Collide--Pingpong-BrickBreaker-Game-Python",
-    live: "",
-    video: "https://youtu.be/nOPPoWRCuGY",
   },
 ];

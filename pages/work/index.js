@@ -4,7 +4,6 @@ import Circles from "../../components/Circles";
 // MOTION
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
-import { socials } from "../../data/site";
 
 const Work = () => {
   return (
@@ -21,34 +20,23 @@ const Work = () => {
               exit="hidden"
               className="h2 mb-4"
             >
-              My Work <span className="text-accent">.</span>
+              Selected work <span className="text-accent">.</span>
             </motion.h2>
             <motion.p
               variants={fadeIn("up", 0.3)}
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="max-w-[500px] mx-auto xl:mx-0 mb-4"
+              className="max-w-[500px] mx-auto xl:mx-0"
             >
-              A selection of{" "}
+              Production products I&apos;ve built at{" "}
               <span className="text-accent font-semibold">
-                personal and academic projects
+                Walee Technologies, NESL IT
               </span>{" "}
-              — web apps, a browser extension, ML and games. Client work from
-              my roles is listed under Experience.
+              and as a freelancer — fintech platforms, banking Mini Apps and
+              edtech, used by{" "}
+              <span className="text-white font-medium">200,000+ people</span>.
             </motion.p>
-            <motion.a
-              variants={fadeIn("up", 0.35)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              href={socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-sm text-accent hover:underline"
-            >
-              More on GitHub →
-            </motion.a>
           </div>
           {/* GRID */}
           <motion.div
