@@ -7,8 +7,6 @@ import { fadeIn } from "../../variants";
 import { BsArrowRight } from "react-icons/bs";
 import { HiEnvelope, HiMapPin } from "react-icons/hi2";
 import { RiLinkedinLine, RiWhatsappLine } from "react-icons/ri";
-// EMAILJS
-import emailjs from "@emailjs/browser";
 import validator from "validator";
 // TOAST
 import { Toaster } from "react-hot-toast";
@@ -17,12 +15,8 @@ import { notifySuccess, notifyError } from "../../utils/utils";
 import { useState } from "react";
 import { profile, socials } from "../../data/site";
 
-// EmailJS public keys (safe to expose; they are meant for client-side use)
-const EMAIL_PUBLIC_KEY = "ZlrD0g4QOHIgy6HWL";
-const EMAIL_SERVICE_ID = "service_tvqjusj";
-const EMAIL_TEMPLATE_ID = "template_4viftci";
-
-const initialForm = { name: "", email: "", subject: "", message: "" };
+// `website` is a honeypot: hidden from people, filled in by spam bots
+const initialForm = { name: "", email: "", subject: "", message: "", website: "" };
 
 const Contact = () => {
   const [form, setForm] = useState(initialForm);
@@ -46,24 +40,22 @@ const Contact = () => {
     }
     setSending(true);
     try {
-      await emailjs.send(
-        EMAIL_SERVICE_ID,
-        EMAIL_TEMPLATE_ID,
-        {
-          to_name: profile.name,
-          user_name: name,
-          user_email: email,
-          to_email: profile.email,
-          subject,
-          message,
-        },
-        { publicKey: EMAIL_PUBLIC_KEY }
-      );
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Couldn't send the message.");
       notifySuccess("Message sent — I'll get back to you soon!");
       setForm(initialForm);
     } catch (err) {
-      console.error("Error sending email:", err);
-      notifyError("Couldn't send the message. Please email me directly.");
+      console.error("Error sending message:", err);
+      notifyError(
+        err.message && err.message !== "Failed to fetch"
+          ? err.message
+          : "Couldn't send the message. Please email me directly."
+      );
     } finally {
       setSending(false);
     }
@@ -144,7 +136,7 @@ const Contact = () => {
             exit="hidden"
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col w-full max-w-[620px] gap-4"
+            className="relative flex flex-col w-full max-w-[620px] gap-4"
           >
             <div className="flex flex-col sm:flex-row gap-4 w-full">
               <input
@@ -176,6 +168,17 @@ const Contact = () => {
               onChange={handleInput}
               placeholder="Subject"
               aria-label="Subject"
+            />
+            {/* Honeypot: off-screen and skipped by keyboard/screen readers */}
+            <input
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={handleInput}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
             />
             <textarea
               name="message"

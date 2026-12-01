@@ -1,55 +1,32 @@
 // IMPORTING FRAMER-MOTION
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-// VARIANTS
-const transtionVariants = {
-  initial: {
-    x: "100%",
-    width: "100%",
-  },
+// A thin accent bar across the top of the screen: it sweeps in while the old
+// page leaves, then fades out as the new page arrives.
+const barVariants = {
+  initial: { scaleX: 1, opacity: 1 },
   animate: {
-    x: "0%",
-    width: "0%",
+    scaleX: 1,
+    opacity: 0,
+    transition: { duration: 0.4, delay: 0.1, ease: "easeOut" },
   },
   exit: {
-    x: ["0%", "100%"],
-    width: ["0%", "100%"],
+    scaleX: [0, 1],
+    opacity: 1,
+    transition: { duration: 0.18, ease: "easeInOut" },
   },
 };
 
-// TRANSITION FUNCTION
 const Transition = () => {
   return (
-    <>
-      <motion.div
-        className="fixed top-0 bottom-0 h-screen w-full right-full z-30 bg-[#2e2257] hidden xl:flex"
-        variants={transtionVariants}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={{ delay: 0.1, duration: 0.3, ease: "easeInOut" }}
-      >
-
-      </motion.div>
-      {/* <motion.div
-        className="fixed top-0 bottom-0 h-screen w-full right-full z-20 bg-[#3b2d71]"
-        variants={transtionVariants}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={{ delay: 0.2, duration: 0.3, ease: "easeInOut" }}
-      ></motion.div> */}
-      <motion.div
-        className="fixed top-0 bottom-0 h-screen w-full right-full z-10 bg-[#4b3792]"
-        variants={transtionVariants}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={{ delay: 0.2, duration: 0.3, ease: "easeInOut" }}
-      >
-
-      </motion.div>
-    </>
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[3px] z-50 origin-left pointer-events-none bg-gradient-to-r from-accent via-[#e838cc] to-[#4a22bd] shadow-[0_0_12px_rgba(241,48,36,0.7)]"
+      variants={barVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    />
   );
 };
 

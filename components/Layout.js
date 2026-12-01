@@ -32,7 +32,11 @@ const Layout = ({ children }) => {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={profile.photo} />
-        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+        {/* Favicons: .ico for old browsers, SVG for modern ones, PNG for iOS home screen */}
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
       </Head>
       <TopLeftImg />
       <Nav />
