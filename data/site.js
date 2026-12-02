@@ -108,7 +108,7 @@ export const projects = [
     image: "/projects/miniapps-cover.webp",
     imagePosition: "center",
     gallery: [
-      { src: "/projects/miniapp-zindigi.webp", caption: "Running inside the Zindigi app", width: 574, height: 1167 },
+      { src: "/projects/miniapp-zindigi.webp", caption: "Running inside the Zindigi app", width: 628, height: 1222 },
       { src: "/projects/miniapp-digitt.webp", caption: "Running inside the Digitt app", width: 714, height: 1519 },
     ],
     summary:
