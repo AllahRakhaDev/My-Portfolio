@@ -78,7 +78,7 @@ const Contact = () => {
       <Circles />
       <Bulb />
       <div className="page-section">
-        <div className="container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-x-16 items-center justify-center">
+        <div className="container mx-auto flex flex-col xl:flex-row gap-7 xl:gap-x-16 items-center justify-center">
           {/* TEXT */}
           <div className="text-center xl:text-left xl:max-w-[380px]">
             <motion.h2
@@ -86,7 +86,7 @@ const Contact = () => {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="h2 mb-4"
+              className="h2 mb-3 xl:mb-4"
             >
               Let&apos;s <span className="text-accent">connect.</span>
             </motion.h2>
@@ -95,7 +95,7 @@ const Contact = () => {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="mb-6"
+              className="mb-5 xl:mb-6"
             >
               Hiring for a full stack role, or have a project in mind? Send a
               message and I&apos;ll reply as soon as I can.{" "}
@@ -106,27 +106,37 @@ const Contact = () => {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="flex flex-col gap-3 items-center xl:items-start"
+              className="flex flex-wrap justify-center gap-2 xl:flex-col xl:items-start xl:gap-3"
             >
-              {contactItems.map((c) => (
-                <li key={c.label} className="flex items-center gap-3 text-sm text-white/80">
-                  <span className="w-9 h-9 rounded-full bg-white/10 text-accent flex items-center justify-center text-lg">
-                    {c.icon}
-                  </span>
-                  {c.href ? (
-                    <a
-                      href={c.href}
-                      target={c.href.startsWith("mailto") ? undefined : "_blank"}
-                      rel="noopener noreferrer"
-                      className="hover:text-accent transition-colors break-all"
-                    >
-                      {c.label}
-                    </a>
-                  ) : (
-                    <span>{c.label}</span>
-                  )}
-                </li>
-              ))}
+              {/* Compact chips on small screens, a plain vertical list on desktop */}
+              {contactItems.map((c) => {
+                const inner = (
+                  <>
+                    <span className="w-7 h-7 xl:w-9 xl:h-9 rounded-full bg-white/10 text-accent flex items-center justify-center text-sm xl:text-lg shrink-0">
+                      {c.icon}
+                    </span>
+                    <span className="break-all">{c.label}</span>
+                  </>
+                );
+                const chip =
+                  "flex items-center gap-2 xl:gap-3 text-sm text-white/80 rounded-full bg-white/5 border border-white/10 pl-1 pr-3.5 py-1 xl:bg-transparent xl:border-0 xl:p-0";
+                return (
+                  <li key={c.label}>
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        target={c.href.startsWith("mailto") ? undefined : "_blank"}
+                        rel="noopener noreferrer"
+                        className={`${chip} hover:text-accent hover:border-accent/40 transition-colors`}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <span className={chip}>{inner}</span>
+                    )}
+                  </li>
+                );
+              })}
             </motion.ul>
           </div>
 

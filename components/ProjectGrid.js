@@ -8,9 +8,16 @@ import {
   HiShieldCheck,
   HiReceiptPercent,
   HiCodeBracket,
+  HiPhoto,
+  HiXMark,
+  HiChevronLeft,
+  HiChevronRight,
 } from "react-icons/hi2";
 // NEXT
 import Image from "next/image";
+// REACT
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { projects, sideProjects, socials } from "../data/site";
 
 const icons = {
@@ -21,19 +28,124 @@ const icons = {
   receipt: HiReceiptPercent,
 };
 
-const ProjectVisual = ({ p }) => {
+// Full-screen screenshot viewer. Esc closes, arrow keys switch images.
+const Gallery = ({ project, onClose }) => {
+  const [index, setIndex] = useState(0);
+  const shots = project.gallery;
+  const count = shots.length;
+  const go = (step) => setIndex((i) => (i + step + count) % count);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % count);
+      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + count) % count);
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [count, onClose]);
+
+  const shot = shots[index];
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} screenshots`}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-5xl"
+      >
+        <div className="flex items-center justify-between mb-3 text-sm text-white/80">
+          <span>
+            {project.title} — {shot.caption}{" "}
+            <span className="text-white/40">
+              ({index + 1}/{count})
+            </span>
+          </span>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-accent text-xl transition-colors"
+          >
+            <HiXMark />
+          </button>
+        </div>
+        <div className="flex justify-center">
+          <Image
+            key={shot.src}
+            src={shot.src}
+            alt={`${project.title}: ${shot.caption}`}
+            width={shot.width}
+            height={shot.height}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="w-auto h-auto max-w-full max-h-[72vh] rounded-xl border border-white/10 bg-primary"
+          />
+        </div>
+        {count > 1 && (
+          <div className="flex justify-center gap-3 mt-4">
+            <button
+              onClick={() => go(-1)}
+              aria-label="Previous screenshot"
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-accent text-xl transition-colors"
+            >
+              <HiChevronLeft />
+            </button>
+            <button
+              onClick={() => go(1)}
+              aria-label="Next screenshot"
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-accent text-xl transition-colors"
+            >
+              <HiChevronRight />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body
+  );
+};
+
+const ProjectVisual = ({ p, onOpenGallery }) => {
   if (p.image) {
-    return (
-      <div className="relative h-36 sm:h-40 overflow-hidden">
+    const image = (
+      <>
         <Image
           src={p.image}
           alt={`${p.title} screenshot`}
           fill
           sizes="(min-width: 1200px) 420px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          className={`object-cover ${
+            p.imagePosition === "center" ? "object-center" : "object-top"
+          } group-hover:scale-105 transition-transform duration-500`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/10 to-transparent" />
-      </div>
+      </>
+    );
+    if (p.gallery?.length) {
+      return (
+        <button
+          type="button"
+          onClick={onOpenGallery}
+          aria-label={`View ${p.title} screenshots`}
+          className="relative block w-full h-36 sm:h-40 overflow-hidden text-left"
+        >
+          {image}
+          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-xs text-white/90">
+            <HiPhoto /> {p.gallery.length} screenshots
+          </span>
+        </button>
+      );
+    }
+    return (
+      <div className="relative h-36 sm:h-40 overflow-hidden">{image}</div>
     );
   }
   const Icon = icons[p.icon] || HiCodeBracket;
@@ -47,15 +159,19 @@ const ProjectVisual = ({ p }) => {
 };
 
 const ProjectGrid = () => {
+  const [galleryProject, setGalleryProject] = useState(null);
   return (
     <div className="flex flex-col gap-8">
+      {galleryProject && (
+        <Gallery project={galleryProject} onClose={() => setGalleryProject(null)} />
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {projects.map((p) => (
           <article
             key={p.title}
             className="group rounded-xl overflow-hidden bg-white/5 border border-white/10 hover:border-accent/40 transition-colors duration-300 flex flex-col"
           >
-            <ProjectVisual p={p} />
+            <ProjectVisual p={p} onOpenGallery={() => setGalleryProject(p)} />
             <div className="flex flex-col flex-1 p-4 sm:p-5 gap-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

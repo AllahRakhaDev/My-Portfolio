@@ -86,7 +86,11 @@ export const projects = [
     title: "Quick Topups",
     context: "Walee Technologies",
     category: "Fintech · E-commerce",
-    icon: "bolt",
+    image: "/projects/quicktopups-home.webp",
+    gallery: [
+      { src: "/projects/quicktopups-home.webp", caption: "Home page", width: 1600, height: 763 },
+      { src: "/projects/quicktopups-product.webp", caption: "Product page with checkout", width: 1600, height: 763 },
+    ],
     summary:
       "Platform for game top-ups, gift cards and digital subscriptions, plus the internal CRM that runs it.",
     highlights: [
@@ -101,7 +105,12 @@ export const projects = [
     title: "Banking & Wallet Mini Apps",
     context: "Walee Technologies",
     category: "Fintech",
-    icon: "phone",
+    image: "/projects/miniapps-cover.webp",
+    imagePosition: "center",
+    gallery: [
+      { src: "/projects/miniapp-zindigi.webp", caption: "Running inside the Zindigi app", width: 574, height: 1167 },
+      { src: "/projects/miniapp-digitt.webp", caption: "Running inside the Digitt app", width: 714, height: 1519 },
+    ],
     summary:
       "Four Mini Apps that run inside Easypaisa, Zindagi, Askari and Digitt, connected to backend services on AWS.",
     highlights: ["4 partner apps", "Payment & balance flows"],
@@ -111,7 +120,11 @@ export const projects = [
     title: "TurtlEd",
     context: "NESL IT",
     category: "EdTech",
-    image: "/projects/turtled.webp",
+    image: "/projects/turtled-home.webp",
+    gallery: [
+      { src: "/projects/turtled-home.webp", caption: "Home page", width: 1440, height: 790 },
+      { src: "/projects/turtled-tutoring.webp", caption: "Tutoring programs", width: 1895, height: 895 },
+    ],
     summary:
       "K-12 tutoring platform. I built NestJS services for auth, content and search, and Next.js modules with SSR/ISR.",
     highlights: ["1,500+ students"],

@@ -45,7 +45,7 @@
 @layer components {
   /* Shared page shell: room for the header on top and the mobile nav at the bottom */
   .page-section {
-    @apply relative min-h-screen min-h-[100dvh] xl:min-h-0 xl:h-full pt-36 pb-28 sm:pt-32 xl:py-24 flex items-center;
+    @apply relative min-h-screen min-h-[100dvh] xl:min-h-0 xl:h-full pt-[7.5rem] pb-28 sm:pt-32 xl:py-24 flex items-center;
   }
 }
 
